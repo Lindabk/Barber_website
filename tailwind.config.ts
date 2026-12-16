@@ -11,6 +11,14 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Premium barbershop colors
+        barbershop: {
+          black: "#111111",
+          charcoal: "#1C1C1C",
+          cream: "#F5F1E8",
+          gold: "#C49A5A",
+          gray: "#A5A5A5",
+        },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -56,6 +64,10 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      fontFamily: {
+        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-playfair)", "Georgia", "serif"],
       },
     },
   },
