@@ -5,41 +5,36 @@
 @layer base {
   :root {
     /* Premium barbershop color scheme - Light mode */
-    --background: 45 20% 96%; /* #F5F1E8 - Cream */
-    --foreground: 0 0% 7%; /* #111111 - Black */
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
+    --background: 40 20% 97%; /* #F8F7F4 - Warm light background */
+    --foreground: 0 0% 13%; /* #202020 - Main text */
+    --card: 0 0% 100%; /* #FFFFFF - Cards */
+    --card-foreground: 0 0% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
-    --primary: 35 45% 56%; /* #C49A5A - Gold */
+    --popover-foreground: 0 0% 13%;
+    --primary: 35 50% 43%; /* #A87938 - Elegant bronze */
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 11%; /* #1C1C1C - Charcoal */
-    --secondary-foreground: 45 20% 96%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 35 45% 56%;
+    --secondary: 0 0% 100%; /* #FFFFFF - Secondary background */
+    --secondary-foreground: 0 0% 13%;
+    --muted: 40 10% 90%;
+    --muted-foreground: 0 0% 40%; /* #666666 - Secondary text */
+    --accent: 35 50% 43%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89%;
-    --input: 0 0% 89%;
-    --ring: 35 45% 56%;
-    --chart-1: 35 45% 56%;
-    --chart-2: 0 0% 11%;
-    --chart-3: 45 20% 96%;
-    --chart-4: 0 0% 65%;
-    --chart-5: 220 70% 50%;
-    --radius: 0.5rem;
+    --border: 40 10% 85%; /* Subtle warm grey borders */
+    --input: 40 10% 85%;
+    --ring: 35 50% 43%;
+    --radius: 0rem;
   }
   .dark {
     /* Premium barbershop color scheme - Dark mode */
     --background: 0 0% 7%; /* #111111 - Black */
-    --foreground: 45 20% 96%; /* #F5F1E8 - Cream */
+    --foreground: 45 20% 96%; /* #F5F1E8 - Warm ivory */
     --card: 0 0% 11%; /* #1C1C1C - Charcoal */
     --card-foreground: 45 20% 96%;
     --popover: 0 0% 11%;
     --popover-foreground: 45 20% 96%;
-    --primary: 35 45% 56%; /* #C49A5A - Gold */
+    --primary: 35 45% 56%; /* #C49A5A - Bronze/Gold */
     --primary-foreground: 0 0% 7%;
     --secondary: 0 0% 15%;
     --secondary-foreground: 45 20% 96%;
@@ -52,11 +47,6 @@
     --border: 0 0% 20%;
     --input: 0 0% 20%;
     --ring: 35 45% 56%;
-    --chart-1: 35 45% 56%;
-    --chart-2: 45 20% 96%;
-    --chart-3: 0 0% 11%;
-    --chart-4: 220 70% 50%;
-    --chart-5: 280 65% 60%;
   }
 }
 

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Cairo } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { I18nProvider } from "@/lib/i18n/context";
 import "./globals.css";
+import { LocaleWrapper } from "@/components/locale-wrapper";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -20,14 +21,21 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const cairo = Cairo({
+  variable: "--font-cairo",
+  display: "swap",
+  subsets: ["latin", "arabic"],
+  weight: ["300", "400", "500", "600", "700"],
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning>
-      <body className={`${geistSans.className} antialiased`}>
+    <html suppressHydrationWarning>
+      <body className={`${geistSans.variable} ${cairo.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -35,7 +43,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <I18nProvider>
-            {children}
+            <LocaleWrapper>{children}</LocaleWrapper>
           </I18nProvider>
         </ThemeProvider>
       </body>

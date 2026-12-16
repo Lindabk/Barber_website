@@ -18,9 +18,9 @@ export default function ServicesPage() {
       nameAr: 'قص الشعر',
       icon: Scissors,
       services: [
-        { name: 'Coupe Classique', nameAr: 'قص كلاسيكي', price: 25, duration: 30, description: 'Coupe de cheveux classique avec finition soignée' },
-        { name: 'Coupe Moderne', nameAr: 'قص عصري', price: 35, duration: 45, description: 'Coupe de cheveux tendance et stylée' },
-        { name: 'Coupe Premium', nameAr: 'قص متميز', price: 45, duration: 60, description: 'Coupe de cheveux avec lavage et coiffage' },
+        { id: 1, name: 'Coupe Classique', nameAr: 'قص كلاسيكي', price: 25, duration: 30, description: 'Coupe de cheveux classique avec finition soignée' },
+        { id: 2, name: 'Coupe Moderne', nameAr: 'قص عصري', price: 35, duration: 45, description: 'Coupe de cheveux tendance et stylée' },
+        { id: 3, name: 'Coupe Premium', nameAr: 'قص متميز', price: 45, duration: 60, description: 'Coupe de cheveux avec lavage et coiffage' },
       ],
     },
     {
@@ -29,8 +29,8 @@ export default function ServicesPage() {
       nameAr: 'اللحية',
       icon: Sparkles,
       services: [
-        { name: 'Taillage de Barbe', nameAr: 'تقليم اللحية', price: 20, duration: 30, description: 'Taillage et modelage de la barbe' },
-        { name: 'Soin Barbe Complet', nameAr: 'عناية كاملة باللحية', price: 35, duration: 45, description: 'Taillage, massage et soins pour la barbe' },
+        { id: 4, name: 'Taillage de Barbe', nameAr: 'تقليم اللحية', price: 20, duration: 30, description: 'Taillage et modelage de la barbe' },
+        { id: 5, name: 'Soin Barbe Complet', nameAr: 'عناية كاملة باللحية', price: 35, duration: 45, description: 'Taillage, massage et soins pour la barbe' },
       ],
     },
     {
@@ -39,8 +39,8 @@ export default function ServicesPage() {
       nameAr: 'الحلاقة',
       icon: Scissors,
       services: [
-        { name: 'Rasage Traditionnel', nameAr: 'حلاقة تقليدية', price: 30, duration: 30, description: 'Rasage à la serviette chaude' },
-        { name: 'Rasage de Tête', nameAr: 'حلاقة الرأس', price: 40, duration: 45, description: 'Rasage complet de la tête' },
+        { id: 6, name: 'Rasage Traditionnel', nameAr: 'حلاقة تقليدية', price: 30, duration: 30, description: 'Rasage à la serviette chaude' },
+        { id: 7, name: 'Rasage de Tête', nameAr: 'حلاقة الرأس', price: 40, duration: 45, description: 'Rasage complet de la tête' },
       ],
     },
     {
@@ -49,8 +49,8 @@ export default function ServicesPage() {
       nameAr: 'العناية بالشعر',
       icon: Clock,
       services: [
-        { name: 'Lavage et Coiffage', nameAr: 'غسل وتصفيف', price: 15, duration: 20, description: 'Lavage des cheveux et coiffage' },
-        { name: 'Soin Capillaire', nameAr: 'عناية بالشعر', price: 40, duration: 40, description: 'Traitement nourrissant pour les cheveux' },
+        { id: 8, name: 'Lavage et Coiffage', nameAr: 'غسل وتصفيف', price: 15, duration: 20, description: 'Lavage des cheveux et coiffage' },
+        { id: 9, name: 'Soin Capillaire', nameAr: 'عناية بالشعر', price: 40, duration: 40, description: 'Traitement nourrissant pour les cheveux' },
       ],
     },
     {
@@ -59,8 +59,8 @@ export default function ServicesPage() {
       nameAr: 'الباقات والعروض',
       icon: Package,
       services: [
-        { name: 'Pack Complet', nameAr: 'الباقة الكاملة', price: 80, duration: 90, description: 'Coupe + Barbe + Rasage' },
-        { name: 'Pack Relax', nameAr: 'باقة الاسترخاء', price: 95, duration: 105, description: 'Coupe + Soin + Massage' },
+        { id: 10, name: 'Pack Complet', nameAr: 'الباقة الكاملة', price: 80, duration: 90, description: 'Coupe + Barbe + Rasage' },
+        { id: 11, name: 'Pack Relax', nameAr: 'باقة الاسترخاء', price: 95, duration: 105, description: 'Coupe + Soin + Massage' },
       ],
     },
   ];
@@ -143,7 +143,7 @@ export default function ServicesPage() {
                             </div>
                           </div>
 
-                          <Link href="/booking">
+                          <Link href={`/booking?service=${service.id}`}>
                             <Button 
                               className="w-full bg-barbershop-gold hover:bg-barbershop-gold/90 text-white border-2 border-barbershop-gold transition-all duration-300"
                             >

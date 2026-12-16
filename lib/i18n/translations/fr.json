@@ -33,7 +33,8 @@
   "hero": {
     "title": "L'Art de la Coiffure Premium",
     "subtitle": "Découvrez une expérience de coiffure exceptionnelle avec nos barbiers professionnels",
-    "cta": "Réserver maintenant"
+    "cta": "Réserver maintenant",
+    "badge": "Excellence depuis 2015"
   },
   "services": {
     "title": "Nos Services",
@@ -44,17 +45,20 @@
     "haircare": "Soins capillaires",
     "packages": "Packs et offres",
     "duration": "Durée",
-    "price": "Prix"
+    "price": "Prix",
+    "book": "Réserver",
+    "ctaTitle": "Prêt à Réserver ?",
+    "ctaSubtitle": "Choisissez vos services et réservez votre rendez-vous en quelques clics.",
+    "ctaButton": "Réserver Maintenant"
   },
   "booking": {
-    "title": "Réserver un Rendez-vous",
+    "title": "Réservez votre rendez-vous",
+    "subtitle": "Suivez les étapes pour réserver votre rendez-vous",
     "step1": "Choisir les services",
     "step2": "Choisir le coiffeur",
     "step3": "Choisir la date",
     "step4": "Choisir l'heure",
     "step5": "Vos informations",
-    "step6": "Récapitulatif",
-    "step7": "Confirmation",
     "selectServices": "Sélectionnez un ou plusieurs services",
     "anyBarber": "N'importe quel coiffeur disponible",
     "selectDate": "Sélectionnez une date",
@@ -63,16 +67,134 @@
     "fullName": "Nom complet",
     "phone": "Numéro de téléphone",
     "notes": "Notes (optionnel)",
+    "notesPlaceholder": "Notes optionnelles...",
+    "namePlaceholder": "Votre nom complet",
+    "phonePlaceholder": "+216 XX XXX XXX",
     "summary": "Récapitulatif de votre réservation",
+    "services": "Services",
+    "barber": "Coiffeur",
+    "date": "Date",
+    "time": "Heure",
     "totalPrice": "Prix total",
     "totalDuration": "Durée totale",
     "confirmBooking": "Confirmer la réservation",
     "bookingSuccess": "Votre réservation a été confirmée",
     "bookingReference": "Référence de réservation",
     "bookingConfirmed": "Réservation confirmée avec succès",
+    "backToHome": "Retour à l'accueil",
     "noSlotsAvailable": "Aucun créneau disponible pour cette date"
   },
+  "about": {
+    "title": "À Propos de Nous",
+    "subtitle": "Découvrez notre histoire et nos valeurs",
+    "visionTitle": "Notre Vision",
+    "visionText": "Devenir la référence de la coiffure premium en Tunisie, en offrant une expérience exceptionnelle à chaque client.",
+    "valuesTitle": "Nos Valeurs",
+    "values": [
+      { "title": "Excellence", "description": "Nous nous engageons à fournir le meilleur service possible." },
+      { "title": "Innovation", "description": "Nous adoptons les dernières tendances et techniques." },
+      { "title": "Respect", "description": "Nous traitons chaque client avec respect et attention." },
+      { "title": "Passion", "description": "Notre passion pour la coiffure se reflète dans notre travail." },
+      { "title": "Authenticité", "description": "Nous restons fidèles à notre art et à nos traditions." },
+      { "title": "Qualité", "description": "Nous n'acceptons rien de moins que l'excellence." }
+    ],
+    "timelineTitle": "Notre Histoire",
+    "timeline": [
+      { "year": "2015", "title": "Ouverture", "description": "Ouverture de notre premier salon à Tunis." },
+      { "year": "2017", "title": "Expansion", "description": "Agrandissement et ajout de nouveaux services." },
+      { "year": "2019", "title": "Reconnaissance", "description": "Nommé meilleur salon de Tunis." },
+      { "year": "2021", "title": "Innovation", "description": "Introduction de nouvelles techniques de coiffure." },
+      { "year": "2023", "title": "Excellence", "description": "Certification de qualité premium." },
+      { "year": "2024", "title": "Avenir", "description": "Continuer d'innover et d'exceller." }
+    ],
+    "ctaTitle": "Rejoignez Notre Communauté",
+    "ctaSubtitle": "Découvrez pourquoi nos clients nous font confiance depuis des années.",
+    "ctaButton": "Réserver Votre Rendez-vous"
+  },
+  "barbers": {
+    "title": "Notre Équipe",
+    "subtitle": "Rencontrez nos barbiers talentueux",
+    "experience": "Années d'expérience",
+    "specialties": "Spécialités",
+    "bookWith": "Réserver avec",
+    "ctaTitle": "Prêt à Nous Rencontrer ?",
+    "ctaSubtitle": "Choisissez votre coiffeur préféré et réservez votre rendez-vous.",
+    "ctaButton": "Réserver Maintenant"
+  },
+  "gallery": {
+    "title": "Notre Galerie",
+    "subtitle": "Découvrez notre salon et nos réalisations",
+    "interior": "Intérieur",
+    "haircut": "Coupe",
+    "beard": "Barbe",
+    "all": "Tout",
+    "ctaTitle": "Prêt à Nous Visiter ?",
+    "ctaSubtitle": "Venez découvrir notre salon en personne et vivre l'expérience Premium Barber.",
+    "ctaButton": "Réserver Votre Rendez-vous"
+  },
+  "reviews": {
+    "title": "Avis Clients",
+    "subtitle": "Découvrez ce que nos clients disent de nous",
+    "averageRating": "Note Moyenne",
+    "totalReviews": "Avis Clients",
+    "satisfaction": "Satisfaction",
+    "yearsExcellence": "Années d'Excellence",
+    "testimonials": "Témoignages",
+    "testimonialsSubtitle": "Des avis authentiques de notre clientèle satisfaite",
+    "ctaTitle": "Partagez Votre Expérience",
+    "ctaSubtitle": "Après votre rendez-vous, n'hésitez pas à laisser votre avis et aider d'autres clients à nous découvrir.",
+    "ctaButton": "Réserver Votre Rendez-vous"
+  },
+  "contact": {
+    "title": "Contactez-Nous",
+    "subtitle": "Nous serons ravis de répondre à vos questions",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "email": "Email",
+    "openingHours": "Horaires d'Ouverture",
+    "sendMessage": "Envoyez-nous un Message",
+    "sendMessageSubtitle": "Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais",
+    "name": "Nom",
+    "subject": "Sujet",
+    "message": "Message",
+    "messagePlaceholder": "Votre message...",
+    "subjectPlaceholder": "Sujet de votre message",
+    "sendMessageButton": "Envoyer le Message",
+    "findUs": "Nous Trouver",
+    "findUsSubtitle": "Situé au cœur de Tunis, facile d'accès",
+    "ctaTitle": "Prêt à Nous Rendre Visite ?",
+    "ctaSubtitle": "Réservez votre rendez-vous en ligne ou passez nous voir directement.",
+    "ctaButton": "Réserver Maintenant"
+  },
+  "footer": {
+    "openingHours": "Horaires",
+    "contact": "Contact",
+    "navigation": "Navigation",
+    "stayInformed": "Restez Informé",
+    "stayInformedSubtitle": "Inscrivez-vous pour recevoir nos offres exclusives et promotions",
+    "emailPlaceholder": "Votre email",
+    "subscribe": "S'inscrire",
+    "privacy": "Politique de Confidentialité",
+    "terms": "Conditions d'Utilisation",
+    "allRightsReserved": "Tous droits réservés"
+  },
   "admin": {
+    "nav": {
+      "overview": "Vue d'ensemble",
+      "appointments": "Rendez-vous",
+      "calendar": "Calendrier",
+      "services": "Services",
+      "barbers": "Coiffeurs & Personnel",
+      "customers": "Clients",
+      "workingHours": "Horaires de travail",
+      "reviews": "Avis",
+      "gallery": "Galerie",
+      "website": "Gestion du site",
+      "promotions": "Promotions",
+      "notifications": "Notifications",
+      "reports": "Rapports",
+      "settings": "Paramètres"
+    },
     "dashboard": "Tableau de bord",
     "appointments": "Rendez-vous",
     "services": "Services",
@@ -95,11 +217,5 @@
     "cancelled": "Annulé",
     "completed": "Terminé",
     "noShow": "Absent"
-  },
-  "footer": {
-    "openingHours": "Horaires d'ouverture",
-    "contact": "Contact",
-    "followUs": "Suivez-nous",
-    "allRightsReserved": "Tous droits réservés"
   }
 }

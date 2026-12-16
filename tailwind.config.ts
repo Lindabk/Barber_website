@@ -11,13 +11,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Premium barbershop colors
+        // Premium barbershop colors - now theme-aware using CSS variables
         barbershop: {
-          black: "#111111",
-          charcoal: "#1C1C1C",
-          cream: "#F5F1E8",
-          gold: "#C49A5A",
-          gray: "#A5A5A5",
+          black: "hsl(var(--background))",
+          charcoal: "hsl(var(--card))",
+          cream: "hsl(var(--foreground))",
+          gold: "hsl(var(--primary))",
+          gray: "hsl(var(--muted-foreground))",
         },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -68,6 +68,7 @@ export default {
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
         serif: ["var(--font-playfair)", "Georgia", "serif"],
+        cairo: ["var(--font-cairo)", "sans-serif"],
       },
     },
   },

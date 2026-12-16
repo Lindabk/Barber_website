@@ -17,20 +17,30 @@ import {
   LogOut,
   Menu,
   X,
+  Globe,
+  Megaphone,
+  Bell,
+  BarChart3,
+  Building2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 
 const navItems = [
-  { href: '/admin', icon: LayoutDashboard, label: 'admin.dashboard' },
-  { href: '/admin/appointments', icon: Calendar, label: 'admin.appointments' },
-  { href: '/admin/services', icon: Scissors, label: 'admin.services' },
-  { href: '/admin/employees', icon: Users, label: 'admin.employees' },
-  { href: '/admin/availability', icon: Clock, label: 'admin.availability' },
-  { href: '/admin/customers', icon: UserCheck, label: 'admin.customers' },
-  { href: '/admin/reviews', icon: Star, label: 'admin.reviews' },
-  { href: '/admin/gallery', icon: ImageIcon, label: 'admin.gallery' },
-  { href: '/admin/settings', icon: Settings, label: 'admin.settings' },
+  { href: '/admin', icon: LayoutDashboard, label: 'admin.nav.overview' },
+  { href: '/admin/appointments', icon: Calendar, label: 'admin.nav.appointments' },
+  { href: '/admin/calendar', icon: Calendar, label: 'admin.nav.calendar' },
+  { href: '/admin/services', icon: Scissors, label: 'admin.nav.services' },
+  { href: '/admin/employees', icon: Users, label: 'admin.nav.barbers' },
+  { href: '/admin/customers', icon: UserCheck, label: 'admin.nav.customers' },
+  { href: '/admin/availability', icon: Clock, label: 'admin.nav.workingHours' },
+  { href: '/admin/reviews', icon: Star, label: 'admin.nav.reviews' },
+  { href: '/admin/gallery', icon: ImageIcon, label: 'admin.nav.gallery' },
+  { href: '/admin/website', icon: Globe, label: 'admin.nav.website' },
+  { href: '/admin/promotions', icon: Megaphone, label: 'admin.nav.promotions' },
+  { href: '/admin/notifications', icon: Bell, label: 'admin.nav.notifications' },
+  { href: '/admin/reports', icon: BarChart3, label: 'admin.nav.reports' },
+  { href: '/admin/settings', icon: Settings, label: 'admin.nav.settings' },
 ];
 
 export function Sidebar() {
@@ -63,10 +73,15 @@ export function Sidebar() {
       >
         <div className="flex h-full flex-col">
           {/* Logo */}
-          <div className="flex h-16 items-center border-b px-6">
+          <div className="flex h-16 items-center border-b px-6 bg-card">
             <Link href="/admin" className="flex items-center space-x-2">
-              <Scissors className="h-6 w-6 text-primary" />
-              <span className="font-bold text-lg">Admin</span>
+              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary">
+                <Scissors className="h-4 w-4 text-primary-foreground" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-bold text-sm leading-tight">VIP Salon</span>
+                <span className="text-xs text-muted-foreground">de Coiff</span>
+              </div>
             </Link>
           </div>
 
