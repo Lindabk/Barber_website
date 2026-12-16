@@ -15,11 +15,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Bell, Search, User, ChevronRight, LogOut } from 'lucide-react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { createClient } from '@/lib/supabase/client';
+import { useEffect, useState } from 'react';
 
 export function AdminHeader() {
   const { t } = useI18n();
   const pathname = usePathname();
+  const router = useRouter();
+  const [userEmail, setUserEmail] = useState<string>('owner@vipsalon.tn');
+  const [userName, setUserName] = useState<string>('VIP Owner');
 
   const getBreadcrumbs = () => {
     const segments = pathname.split('/').filter(Boolean);
@@ -33,6 +38,12 @@ export function AdminHeader() {
   };
 
   const breadcrumbs = getBreadcrumbs();
+
+  const handleSignOut = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.push('/auth/login');
+  };
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-card px-6">
@@ -84,9 +95,9 @@ export function AdminHeader() {
           <DropdownMenuContent className="w-56" align="end" forceMount>
             <DropdownMenuLabel className="font-normal">
               <div className="flex flex-col space-y-1">
-                <p className="text-sm font-medium leading-none">VIP Owner</p>
+                <p className="text-sm font-medium leading-none">{userName}</p>
                 <p className="text-xs leading-none text-muted-foreground">
-                  owner@vipsalon.tn
+                  {userEmail}
                 </p>
               </div>
             </DropdownMenuLabel>
@@ -98,11 +109,9 @@ export function AdminHeader() {
               <a href="/admin/settings">Settings</a>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <a href="/auth/signout" className="text-destructive">
-                <LogOut className="mr-2 h-4 w-4" />
-                Log out
-              </a>
+            <DropdownMenuItem onClick={handleSignOut} className="text-destructive cursor-pointer">
+              <LogOut className="mr-2 h-4 w-4" />
+              Log out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
