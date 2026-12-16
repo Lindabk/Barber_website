@@ -24,8 +24,10 @@
     "services": "Services",
     "booking": "Réservation",
     "about": "À propos",
-    "contact": "Contact",
+    "barbers": "Équipe",
+    "gallery": "Galerie",
     "reviews": "Avis",
+    "contact": "Contact",
     "account": "Mon compte"
   },
   "hero": {

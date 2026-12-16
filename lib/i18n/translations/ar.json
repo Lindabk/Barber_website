@@ -24,8 +24,10 @@
     "services": "الخدمات",
     "booking": "الحجز",
     "about": "من نحن",
-    "contact": "اتصل بنا",
+    "barbers": "الفريق",
+    "gallery": "المعرض",
     "reviews": "الآراء",
+    "contact": "اتصل بنا",
     "account": "حسابي"
   },
   "hero": {
