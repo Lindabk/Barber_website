@@ -57,7 +57,7 @@ export function Footer() {
           <div>
             <Link href="/" className="flex items-center space-x-2 mb-6">
               <Scissors className="h-8 w-8 text-barbershop-gold" />
-              <span className="font-bold text-2xl text-barbershop-cream">Premium Barber</span>
+              <span className="font-bold text-2xl text-barbershop-cream">VIP Salon de Coiff</span>
             </Link>
             <p className="text-barbershop-gray mb-6 leading-relaxed">
               Un salon de coiffure moderne et élégant au cœur de Tunis. 
@@ -65,15 +65,9 @@ export function Footer() {
             </p>
             <div className="flex gap-4">
               <motion.a
-                href="#"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-10 h-10 bg-barbershop-gold/10 rounded-full flex items-center justify-center text-barbershop-gold hover:bg-barbershop-gold hover:text-barbershop-black transition-all duration-300"
-              >
-                <Facebook className="h-5 w-5" />
-              </motion.a>
-              <motion.a
-                href="#"
+                href="https://www.instagram.com/vip_salon_de_coiff"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
                 className="w-10 h-10 bg-barbershop-gold/10 rounded-full flex items-center justify-center text-barbershop-gold hover:bg-barbershop-gold hover:text-barbershop-black transition-all duration-300"
@@ -129,7 +123,7 @@ export function Footer() {
                 className="flex items-center gap-3 text-barbershop-gray"
               >
                 <Phone className="h-5 w-5 text-barbershop-gold flex-shrink-0" />
-                <span dir="ltr">+216 71 234 567</span>
+                <span dir="ltr">+216 50 891 089</span>
               </motion.li>
               <motion.li
                 initial={{ opacity: 0, y: 10 }}

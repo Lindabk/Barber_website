@@ -8,19 +8,23 @@
 -- ============================================
 -- BARBERSHOP (Single instance)
 -- ============================================
-INSERT INTO public.barbershops (id, name, description, address, city, phone, whatsapp_number, email, website, latitude, longitude)
+INSERT INTO public.barbershops (id, name, description, address, city, phone, whatsapp_number, email, website, latitude, longitude, instagram_url, google_maps_url_1, google_maps_url_2, primary_map_url)
 VALUES (
   '00000000-0000-0000-0000-000000000001',
-  'Salon de Coiffure Premium',
+  'VIP Salon de Coiff',
   'Un salon de coiffure moderne et élégant au cœur de Tunis. Nous offrons des services de coupe, rasage et soins capillaires de haute qualité.',
   '123 Avenue Habib Bourguiba',
   'Tunis',
-  '+21671234567',
-  '+21671234567',
+  '+21650891089',
+  '+21650891089',
   'contact@barbershop.tn',
   'https://barbershop.tn',
   36.8065,
-  10.1815
+  10.1815,
+  'https://www.instagram.com/vip_salon_de_coiff',
+  'https://maps.app.goo.gl/VAbMZhQwdAMBX8pN7',
+  'https://maps.app.goo.gl/qo7pPx7ts7y8RhjD7?g_st=ic',
+  'https://maps.app.goo.gl/VAbMZhQwdAMBX8pN7'
 ) ON CONFLICT DO NOTHING;
 
 -- ============================================

@@ -14,6 +14,7 @@ type TranslationKey = keyof typeof translations.fr;
 
 interface I18nContextType {
   locale: Locale;
+  language: Locale;
   setLocale: (locale: Locale) => void;
   t: (key: string) => string;
   dir: 'ltr' | 'rtl';
@@ -60,7 +61,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const dir = localeDirections[locale];
 
   return (
-    <I18nContext.Provider value={{ locale, setLocale, t, dir, localeNames }}>
+    <I18nContext.Provider value={{ locale, language: locale, setLocale, t, dir, localeNames }}>
       {children}
     </I18nContext.Provider>
   );

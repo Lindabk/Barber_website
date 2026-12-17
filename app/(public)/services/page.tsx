@@ -3,67 +3,101 @@
 import { useI18n } from '@/lib/i18n/context';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Clock, Scissors, Sparkles, Package, ArrowRight } from 'lucide-react';
+import { Clock, Scissors, Sparkles, Package, ArrowRight, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { formatCurrency, formatDuration } from '@/lib/utils/format';
+import { useEffect, useState } from 'react';
+
+interface Service {
+  id: string;
+  name_fr: string;
+  name_ar: string;
+  description_fr: string | null;
+  description_ar: string | null;
+  price: number;
+  duration_minutes: number;
+  service_categories: {
+    id: string;
+    name_fr: string;
+    name_ar: string;
+  };
+}
+
+interface ServiceCategory {
+  id: string;
+  name_fr: string;
+  name_ar: string;
+  services: Service[];
+}
 
 export default function ServicesPage() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const [categories, setCategories] = useState<ServiceCategory[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const serviceCategories = [
-    {
-      id: 'haircuts',
-      name: 'Coupe de Cheveux',
-      nameAr: 'قص الشعر',
-      icon: Scissors,
-      services: [
-        { id: 1, name: 'Coupe Classique', nameAr: 'قص كلاسيكي', price: 25, duration: 30, description: 'Coupe de cheveux classique avec finition soignée' },
-        { id: 2, name: 'Coupe Moderne', nameAr: 'قص عصري', price: 35, duration: 45, description: 'Coupe de cheveux tendance et stylée' },
-        { id: 3, name: 'Coupe Premium', nameAr: 'قص متميز', price: 45, duration: 60, description: 'Coupe de cheveux avec lavage et coiffage' },
-      ],
-    },
-    {
-      id: 'beard',
-      name: 'Barbe',
-      nameAr: 'اللحية',
-      icon: Sparkles,
-      services: [
-        { id: 4, name: 'Taillage de Barbe', nameAr: 'تقليم اللحية', price: 20, duration: 30, description: 'Taillage et modelage de la barbe' },
-        { id: 5, name: 'Soin Barbe Complet', nameAr: 'عناية كاملة باللحية', price: 35, duration: 45, description: 'Taillage, massage et soins pour la barbe' },
-      ],
-    },
-    {
-      id: 'shave',
-      name: 'Rasage',
-      nameAr: 'الحلاقة',
-      icon: Scissors,
-      services: [
-        { id: 6, name: 'Rasage Traditionnel', nameAr: 'حلاقة تقليدية', price: 30, duration: 30, description: 'Rasage à la serviette chaude' },
-        { id: 7, name: 'Rasage de Tête', nameAr: 'حلاقة الرأس', price: 40, duration: 45, description: 'Rasage complet de la tête' },
-      ],
-    },
-    {
-      id: 'haircare',
-      name: 'Soins Capillaires',
-      nameAr: 'العناية بالشعر',
-      icon: Clock,
-      services: [
-        { id: 8, name: 'Lavage et Coiffage', nameAr: 'غسل وتصفيف', price: 15, duration: 20, description: 'Lavage des cheveux et coiffage' },
-        { id: 9, name: 'Soin Capillaire', nameAr: 'عناية بالشعر', price: 40, duration: 40, description: 'Traitement nourrissant pour les cheveux' },
-      ],
-    },
-    {
-      id: 'packages',
-      name: 'Packs et Offres',
-      nameAr: 'الباقات والعروض',
-      icon: Package,
-      services: [
-        { id: 10, name: 'Pack Complet', nameAr: 'الباقة الكاملة', price: 80, duration: 90, description: 'Coupe + Barbe + Rasage' },
-        { id: 11, name: 'Pack Relax', nameAr: 'باقة الاسترخاء', price: 95, duration: 105, description: 'Coupe + Soin + Massage' },
-      ],
-    },
-  ];
+  useEffect(() => {
+    async function fetchServices() {
+      try {
+        const response = await fetch('/api/public/data');
+        if (!response.ok) throw new Error('Failed to fetch services');
+        const data = await response.json();
+        
+        // Group services by category
+        const grouped = data.services.reduce((acc: ServiceCategory[], service: Service) => {
+          const catId = service.service_categories.id;
+          let category = acc.find(c => c.id === catId);
+          
+          if (!category) {
+            category = {
+              id: catId,
+              name_fr: service.service_categories.name_fr,
+              name_ar: service.service_categories.name_ar,
+              services: []
+            };
+            acc.push(category);
+          }
+          
+          category.services.push(service);
+          return acc;
+        }, []);
+        
+        setCategories(grouped);
+      } catch (err) {
+        console.error('Error fetching services:', err);
+        setError('Unable to load services. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchServices();
+  }, []);
+
+  const iconMap: Record<string, any> = {
+    'Coupe de cheveux': Scissors,
+    'Barbe': Sparkles,
+    'Rasage': Scissors,
+    'Soins capillaires': Clock,
+    'Packs et offres': Package,
+  };
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-barbershop-charcoal">
+        <Loader2 className="h-8 w-8 animate-spin text-barbershop-gold" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-barbershop-charcoal">
+        <p className="text-barbershop-gray">{error}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col">
@@ -91,8 +125,8 @@ export default function ServicesPage() {
       {/* Services Section */}
       <section className="py-24 bg-barbershop-charcoal">
         <div className="container mx-auto px-4">
-          {serviceCategories.map((category, categoryIndex) => {
-            const Icon = category.icon;
+          {categories.map((category, categoryIndex) => {
+            const Icon = iconMap[category.name_fr] || Scissors;
             return (
               <motion.div
                 key={category.id}
@@ -108,35 +142,35 @@ export default function ServicesPage() {
                   </div>
                   <div>
                     <h2 className="text-3xl md:text-4xl font-bold text-barbershop-cream">
-                      {category.name}
+                      {language === 'ar' ? category.name_ar : category.name_fr}
                     </h2>
-                    <p className="text-barbershop-gray">{category.nameAr}</p>
+                    <p className="text-barbershop-gray">{language === 'ar' ? category.name_fr : category.name_ar}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {category.services.map((service, serviceIndex) => (
+                  {category.services.map((service) => (
                     <motion.div
-                      key={serviceIndex}
+                      key={service.id}
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: serviceIndex * 0.1 }}
+                      transition={{ duration: 0.5 }}
                     >
                       <Card className="bg-barbershop-black border-barbershop-gold/20 hover:border-barbershop-gold/50 transition-all duration-300 hover:transform hover:-translate-y-2 h-full">
                         <CardContent className="p-8">
                           <h3 className="text-xl font-semibold text-barbershop-cream mb-2">
-                            {service.name}
+                            {language === 'ar' ? service.name_ar : service.name_fr}
                           </h3>
-                          <p className="text-barbershop-gold text-sm mb-3">{service.nameAr}</p>
+                          <p className="text-barbershop-gold text-sm mb-3">{language === 'ar' ? service.name_fr : service.name_ar}</p>
                           <p className="text-barbershop-gray mb-6 leading-relaxed">
-                            {service.description}
+                            {language === 'ar' ? service.description_ar : service.description_fr}
                           </p>
                           
                           <div className="flex items-center justify-between mb-6">
                             <div className="flex items-center gap-2 text-barbershop-gray">
                               <Clock className="h-4 w-4" />
-                              <span>{formatDuration(service.duration)}</span>
+                              <span>{formatDuration(service.duration_minutes)}</span>
                             </div>
                             <div className="text-2xl font-bold text-barbershop-gold">
                               {formatCurrency(service.price)}

@@ -1,7 +1,7 @@
 // Application constants
 
 export const APP_CONFIG = {
-  name: 'Salon de Coiffure Premium',
+  name: 'VIP Salon de Coiff',
   defaultCurrency: 'TND',
   defaultLanguage: 'fr',
   timezone: 'Africa/Tunis',

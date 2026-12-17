@@ -3,78 +3,88 @@
 import { useI18n } from '@/lib/i18n/context';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Star, Quote, ArrowRight } from 'lucide-react';
+import { Star, Quote, ArrowRight, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+
+interface Review {
+  id: string;
+  rating: number;
+  comment_fr: string;
+  comment_ar: string;
+  is_approved: boolean;
+  customers?: {
+    full_name: string;
+  };
+}
 
 export default function ReviewsPage() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const testimonials = [
-    {
-      name: 'Mohamed K.',
-      rating: 5,
-      date: 'Décembre 2024',
-      service: 'Coupe Premium',
-      text: 'Excellent service, ambiance chaleureuse et professionnels à l\'écoute. Je recommande vivement ! La coupe était parfaite et le personnel très accueillant.',
-    },
-    {
-      name: 'Ahmed B.',
-      rating: 5,
-      date: 'Novembre 2024',
-      service: 'Soin Barbe Complet',
-      text: 'La meilleure coupe que j\'ai eue à Tunis. Les barbiers sont vraiment talentueux et prennent le temps de comprendre ce que vous voulez.',
-    },
-    {
-      name: 'Youssef M.',
-      rating: 5,
-      date: 'Novembre 2024',
-      service: 'Pack Complet',
-      text: 'Service impeccable et prix très raisonnables pour la qualité proposée. Le pack complet est une excellente valeur pour l\'argent.',
-    },
-    {
-      name: 'Karim S.',
-      rating: 5,
-      date: 'Octobre 2024',
-      service: 'Rasage Traditionnel',
-      text: 'Rasage traditionnel incroyable. La serviette chaude et le massage du visage étaient un vrai moment de détente.',
-    },
-    {
-      name: 'Hamza L.',
-      rating: 4,
-      date: 'Octobre 2024',
-      service: 'Coupe Moderne',
-      text: 'Très bon travail, ambiance professionnelle. J\'aurais aimé un peu plus de temps pour la discussion mais le résultat est parfait.',
-    },
-    {
-      name: 'Omar T.',
-      rating: 5,
-      date: 'Septembre 2024',
-      service: 'Soin Capillaire',
-      text: 'Mon traitement capillaire a transformé mes cheveux. Les produits utilisés sont de haute qualité et les conseils précieux.',
-    },
-    {
-      name: 'Sami R.',
-      rating: 5,
-      date: 'Septembre 2024',
-      service: 'Coupe Classique',
-      text: 'C\'est mon barbier depuis 3 ans maintenant. Toujours ponctuel, toujours professionnel. Je ne changerai pour rien au monde.',
-    },
-    {
-      name: 'Nabil H.',
-      rating: 5,
-      date: 'Août 2024',
-      service: 'Pack Relax',
-      text: 'Le pack relax vaut chaque dinar. Coupe, soin et massage - un vrai moment de luxe et de détente.',
-    },
-    {
-      name: 'Walid D.',
-      rating: 4,
-      date: 'Août 2024',
-      service: 'Taillage Barbe',
-      text: 'Excellent travail sur ma barbe. Le barbier a pris le temps de comprendre le style que je voulais. Très satisfait.',
-    },
-  ];
+  useEffect(() => {
+    async function fetchReviews() {
+      try {
+        const response = await fetch('/api/public/data');
+        if (!response.ok) throw new Error('Failed to fetch reviews');
+        const data = await response.json();
+        setReviews(data.reviews || []);
+      } catch (err) {
+        console.error('Error fetching reviews:', err);
+        setError('Unable to load reviews. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchReviews();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-barbershop-charcoal">
+        <Loader2 className="h-8 w-8 animate-spin text-barbershop-gold" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-barbershop-charcoal">
+        <p className="text-barbershop-gray">{error}</p>
+      </div>
+    );
+  }
+
+  if (reviews.length === 0) {
+    return (
+      <div className="flex flex-col">
+        {/* Hero Section */}
+        <section className="relative py-24 bg-barbershop-black overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-barbershop-black via-barbershop-charcoal to-barbershop-black opacity-90" />
+          <div className="absolute top-20 left-10 w-72 h-72 bg-barbershop-gold/10 rounded-full blur-3xl" />
+          
+          <div className="relative container mx-auto px-4 text-center z-10">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-barbershop-cream mb-6 tracking-tight">
+              Avis Clients
+            </h1>
+            <p className="text-xl md:text-2xl text-barbershop-gray mb-8 max-w-3xl mx-auto leading-relaxed">
+              Ce que nos clients disent de nous
+            </p>
+          </div>
+        </section>
+
+        <section className="py-24 bg-barbershop-charcoal">
+          <div className="container mx-auto px-4 text-center">
+            <p className="text-barbershop-gray text-lg">Customer reviews coming soon.</p>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   const stats = [
     { value: '4.9', label: 'Note Moyenne' },
@@ -146,9 +156,9 @@ export default function ReviewsPage() {
           </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
+            {reviews.map((review, index) => (
               <motion.div
-                key={index}
+                key={review.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -158,7 +168,7 @@ export default function ReviewsPage() {
                   <CardContent className="p-8">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex gap-1">
-                        {[...Array(testimonial.rating)].map((_, i) => (
+                        {[...Array(review.rating)].map((_, i) => (
                           <Star key={i} className="h-5 w-5 text-barbershop-gold fill-barbershop-gold" />
                         ))}
                       </div>
@@ -166,16 +176,14 @@ export default function ReviewsPage() {
                     </div>
                     
                     <p className="text-barbershop-cream mb-6 leading-relaxed italic">
-                      "{testimonial.text}"
+                      "{language === 'ar' ? review.comment_ar : review.comment_fr}"
                     </p>
                     
                     <div className="border-t border-barbershop-gold/20 pt-4">
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="text-barbershop-gold font-semibold">{testimonial.name}</p>
-                          <p className="text-barbershop-gray text-sm">{testimonial.service}</p>
+                          <p className="text-barbershop-gold font-semibold">{review.customers?.full_name || 'Client'}</p>
                         </div>
-                        <p className="text-barbershop-gray text-sm">{testimonial.date}</p>
                       </div>
                     </div>
                   </CardContent>

@@ -65,6 +65,11 @@ export interface Barbershop {
   whatsapp_number: string | null;
   email: string | null;
   website: string | null;
+  instagram_url: string | null;
+  facebook_url: string | null;
+  google_maps_url_1: string | null;
+  google_maps_url_2: string | null;
+  primary_map_url: string | null;
 }
 
 export interface BusinessSettings {
@@ -77,6 +82,79 @@ export interface BusinessSettings {
   cancellation_deadline_hours: number;
   max_booking_days_ahead: number;
   whatsapp_enabled: boolean;
+}
+
+export interface Customer {
+  id: string;
+  total_appointments: number;
+  total_spent: number;
+  notes: string | null;
+}
+
+export interface Review {
+  id: string;
+  customer_id: string;
+  appointment_id: string | null;
+  employee_id: string | null;
+  rating: number;
+  comment_fr: string;
+  comment_ar: string;
+  is_approved: boolean;
+}
+
+export interface GalleryImage {
+  id: string;
+  barbershop_id: string;
+  url: string;
+  caption_fr: string | null;
+  caption_ar: string | null;
+  display_order: number;
+  is_active: boolean;
+}
+
+export interface Notification {
+  id: string;
+  appointment_id: string;
+  type: 'new_booking' | 'cancellation' | 'reschedule' | 'reminder';
+  recipient_phone: string;
+  message: string;
+  status: 'pending' | 'sent' | 'failed';
+  error_message: string | null;
+}
+
+export interface BlockedSlot {
+  id: string;
+  employee_id: string | null;
+  date: string;
+  start_time: string | null;
+  end_time: string | null;
+  reason: string | null;
+  created_by: string;
+}
+
+export interface WorkingHour {
+  id: string;
+  employee_id: string | null;
+  day_of_week: number;
+  open_time: string;
+  close_time: string;
+  break_start_time: string | null;
+  break_end_time: string | null;
+  is_closed: boolean;
+}
+
+export interface AppointmentService {
+  id: string;
+  appointment_id: string;
+  service_id: string;
+  price: number;
+  duration_minutes: number;
+}
+
+export interface EmployeeService {
+  id: string;
+  employee_id: string;
+  service_id: string;
 }
 
 // Client-side database service
@@ -330,6 +408,383 @@ export class DatabaseService {
     
     if (error) throw error;
     return data;
+  }
+
+  // Customers
+  async getCustomerById(id: string) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('customers')
+      .select('*, profiles(*)')
+      .eq('id', id)
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async getAllCustomers() {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('customers')
+      .select('*, profiles(*)')
+      .order('total_appointments', { ascending: false });
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async updateCustomer(id: string, customer: Partial<Customer>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('customers')
+      .update(customer)
+      .eq('id', id)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  // Reviews
+  async getReviews(filters?: { approved?: boolean; employee_id?: string }) {
+    const supabase = this.getClient();
+    let query = supabase
+      .from('reviews')
+      .select('*, customers(*), employees(*)')
+      .order('created_at', { ascending: false });
+    
+    if (filters?.approved !== undefined) {
+      query = query.eq('is_approved', filters.approved);
+    }
+    if (filters?.employee_id) {
+      query = query.eq('employee_id', filters.employee_id);
+    }
+    
+    const { data, error } = await query;
+    if (error) throw error;
+    return data;
+  }
+
+  async getReviewById(id: string) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('reviews')
+      .select('*, customers(*), employees(*)')
+      .eq('id', id)
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async createReview(review: Partial<Review>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('reviews')
+      .insert(review)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async updateReview(id: string, review: Partial<Review>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('reviews')
+      .update(review)
+      .eq('id', id)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async deleteReview(id: string) {
+    const supabase = this.getClient();
+    const { error } = await supabase
+      .from('reviews')
+      .delete()
+      .eq('id', id);
+    
+    if (error) throw error;
+  }
+
+  // Gallery Images
+  async getGalleryImages(barbershopId?: string) {
+    const supabase = this.getClient();
+    let query = supabase
+      .from('gallery_images')
+      .select('*')
+      .eq('is_active', true)
+      .order('display_order');
+    
+    if (barbershopId) {
+      query = query.eq('barbershop_id', barbershopId);
+    }
+    
+    const { data, error } = await query;
+    if (error) throw error;
+    return data;
+  }
+
+  async getGalleryImageById(id: string) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('gallery_images')
+      .select('*')
+      .eq('id', id)
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async createGalleryImage(image: Partial<GalleryImage>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('gallery_images')
+      .insert(image)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async updateGalleryImage(id: string, image: Partial<GalleryImage>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('gallery_images')
+      .update(image)
+      .eq('id', id)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async deleteGalleryImage(id: string) {
+    const supabase = this.getClient();
+    const { error } = await supabase
+      .from('gallery_images')
+      .delete()
+      .eq('id', id);
+    
+    if (error) throw error;
+  }
+
+  // Notifications
+  async getNotifications(filters?: { status?: string; type?: string }) {
+    const supabase = this.getClient();
+    let query = supabase
+      .from('notifications')
+      .select('*, appointments(*)')
+      .order('created_at', { ascending: false });
+    
+    if (filters?.status) {
+      query = query.eq('status', filters.status);
+    }
+    if (filters?.type) {
+      query = query.eq('type', filters.type);
+    }
+    
+    const { data, error } = await query;
+    if (error) throw error;
+    return data;
+  }
+
+  async createNotification(notification: Partial<Notification>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('notifications')
+      .insert(notification)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async updateNotification(id: string, notification: Partial<Notification>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('notifications')
+      .update(notification)
+      .eq('id', id)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  // Blocked Slots
+  async getBlockedSlots(filters?: { employee_id?: string; date?: string }) {
+    const supabase = this.getClient();
+    let query = supabase
+      .from('blocked_slots')
+      .select('*, employees(*), profiles(*)')
+      .order('date', { ascending: true });
+    
+    if (filters?.employee_id) {
+      query = query.eq('employee_id', filters.employee_id);
+    }
+    if (filters?.date) {
+      query = query.gte('date', filters.date);
+    }
+    
+    const { data, error } = await query;
+    if (error) throw error;
+    return data;
+  }
+
+  async createBlockedSlot(slot: Partial<BlockedSlot>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('blocked_slots')
+      .insert(slot)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async deleteBlockedSlot(id: string) {
+    const supabase = this.getClient();
+    const { error } = await supabase
+      .from('blocked_slots')
+      .delete()
+      .eq('id', id);
+    
+    if (error) throw error;
+  }
+
+  // Working Hours
+  async getWorkingHours(employeeId?: string | null) {
+    const supabase = this.getClient();
+    let query = supabase
+      .from('working_hours')
+      .select('*, employees(*)')
+      .order('day_of_week');
+    
+    if (employeeId !== undefined) {
+      query = query.eq('employee_id', employeeId);
+    }
+    
+    const { data, error } = await query;
+    if (error) throw error;
+    return data;
+  }
+
+  async createWorkingHour(hour: Partial<WorkingHour>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('working_hours')
+      .insert(hour)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async updateWorkingHour(id: string, hour: Partial<WorkingHour>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('working_hours')
+      .update(hour)
+      .eq('id', id)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async deleteWorkingHour(id: string) {
+    const supabase = this.getClient();
+    const { error } = await supabase
+      .from('working_hours')
+      .delete()
+      .eq('id', id);
+    
+    if (error) throw error;
+  }
+
+  // Appointment Services
+  async getAppointmentServices(appointmentId: string) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('appointment_services')
+      .select('*, services(*)')
+      .eq('appointment_id', appointmentId);
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async createAppointmentService(service: Partial<AppointmentService>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('appointment_services')
+      .insert(service)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async deleteAppointmentService(id: string) {
+    const supabase = this.getClient();
+    const { error } = await supabase
+      .from('appointment_services')
+      .delete()
+      .eq('id', id);
+    
+    if (error) throw error;
+  }
+
+  // Employee Services
+  async getEmployeeServices(employeeId: string) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('employee_services')
+      .select('*, services(*)')
+      .eq('employee_id', employeeId);
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async createEmployeeService(service: Partial<EmployeeService>) {
+    const supabase = this.getClient();
+    const { data, error } = await supabase
+      .from('employee_services')
+      .insert(service)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  }
+
+  async deleteEmployeeService(employeeId: string, serviceId: string) {
+    const supabase = this.getClient();
+    const { error } = await supabase
+      .from('employee_services')
+      .delete()
+      .eq('employee_id', employeeId)
+      .eq('service_id', serviceId);
+    
+    if (error) throw error;
   }
 }
 

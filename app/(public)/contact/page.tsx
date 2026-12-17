@@ -5,28 +5,87 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { MapPin, Phone, Mail, Clock, Send, Facebook, Instagram } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, Instagram, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+
+interface Barbershop {
+  name: string;
+  address: string;
+  city: string;
+  phone: string;
+  whatsapp_number: string | null;
+  email: string | null;
+  instagram_url: string | null;
+  facebook_url: string | null;
+  google_maps_url_1: string | null;
+  google_maps_url_2: string | null;
+  primary_map_url: string | null;
+}
+
+interface BusinessSettings {
+  currency: string;
+  timezone: string;
+}
 
 export default function ContactPage() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const [barbershop, setBarbershop] = useState<Barbershop | null>(null);
+  const [settings, setSettings] = useState<BusinessSettings | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function fetchContactInfo() {
+      try {
+        const response = await fetch('/api/public/data');
+        if (!response.ok) throw new Error('Failed to fetch contact info');
+        const data = await response.json();
+        setBarbershop(data.barbershop);
+        setSettings(data.settings);
+      } catch (err) {
+        console.error('Error fetching contact info:', err);
+        setError('Unable to load contact information. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchContactInfo();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-barbershop-charcoal">
+        <Loader2 className="h-8 w-8 animate-spin text-barbershop-gold" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-barbershop-charcoal">
+        <p className="text-barbershop-gray">{error}</p>
+      </div>
+    );
+  }
 
   const contactInfo = [
     {
       icon: MapPin,
       title: 'Adresse',
-      value: '123 Avenue Habib Bourguiba, Tunis',
+      value: barbershop ? `${barbershop.address}, ${barbershop.city}` : '123 Avenue Habib Bourguiba, Tunis',
     },
     {
       icon: Phone,
       title: 'Téléphone',
-      value: '+216 71 234 567',
+      value: barbershop?.phone || '+216 50 891 089',
     },
     {
       icon: Mail,
       title: 'Email',
-      value: 'contact@barbershop.tn',
+      value: barbershop?.email || 'contact@barbershop.tn',
     },
   ];
 
@@ -100,12 +159,26 @@ export default function ContactPage() {
               </div>
 
               <div className="flex gap-4">
-                <a href="#" className="w-12 h-12 bg-barbershop-gold/10 rounded-full flex items-center justify-center hover:bg-barbershop-gold/20 transition-colors">
-                  <Facebook className="h-6 w-6 text-barbershop-gold" />
-                </a>
-                <a href="#" className="w-12 h-12 bg-barbershop-gold/10 rounded-full flex items-center justify-center hover:bg-barbershop-gold/20 transition-colors">
-                  <Instagram className="h-6 w-6 text-barbershop-gold" />
-                </a>
+                {barbershop?.instagram_url && (
+                  <a 
+                    href={barbershop.instagram_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 bg-barbershop-gold/10 rounded-full flex items-center justify-center hover:bg-barbershop-gold/20 transition-colors"
+                  >
+                    <Instagram className="h-6 w-6 text-barbershop-gold" />
+                  </a>
+                )}
+                {barbershop?.facebook_url && (
+                  <a 
+                    href={barbershop.facebook_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 bg-barbershop-gold/10 rounded-full flex items-center justify-center hover:bg-barbershop-gold/20 transition-colors"
+                  >
+                    <Instagram className="h-6 w-6 text-barbershop-gold" />
+                  </a>
+                )}
               </div>
             </motion.div>
 
@@ -251,13 +324,28 @@ export default function ContactPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="aspect-video bg-barbershop-black border-2 border-barbershop-gold/30 rounded-none flex items-center justify-center"
+            className="aspect-video bg-barbershop-black border-2 border-barbershop-gold/30 rounded-none flex items-center justify-center relative overflow-hidden"
           >
-            <div className="text-center">
-              <MapPin className="h-16 w-16 text-barbershop-gold mx-auto mb-4" />
-              <p className="text-barbershop-cream text-lg">Carte interactive</p>
-              <p className="text-barbershop-gray">123 Avenue Habib Bourguiba, Tunis</p>
-            </div>
+            {barbershop?.primary_map_url ? (
+              <a 
+                href={barbershop.primary_map_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute inset-0 flex items-center justify-center bg-barbershop-charcoal hover:bg-barbershop-charcoal/80 transition-colors group"
+              >
+                <div className="text-center">
+                  <MapPin className="h-16 w-16 text-barbershop-gold mx-auto mb-4 group-hover:scale-110 transition-transform" />
+                  <p className="text-barbershop-cream text-lg">Voir sur Google Maps</p>
+                  <p className="text-barbershop-gray">{barbershop.address}, {barbershop.city}</p>
+                </div>
+              </a>
+            ) : (
+              <div className="text-center">
+                <MapPin className="h-16 w-16 text-barbershop-gold mx-auto mb-4" />
+                <p className="text-barbershop-cream text-lg">Carte interactive</p>
+                <p className="text-barbershop-gray">{barbershop?.address || '123 Avenue Habib Bourguiba'}, {barbershop?.city || 'Tunis'}</p>
+              </div>
+            )}
           </motion.div>
         </div>
       </section>

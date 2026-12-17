@@ -3,36 +3,95 @@
 import { useI18n } from '@/lib/i18n/context';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, ZoomIn } from 'lucide-react';
+import { ArrowRight, ZoomIn, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+
+interface GalleryImage {
+  id: string;
+  url: string;
+  caption_fr: string | null;
+  caption_ar: string | null;
+  display_order: number;
+  is_active: boolean;
+}
 
 export default function GalleryPage() {
-  const { t } = useI18n();
-  const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const { t, language } = useI18n();
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [images, setImages] = useState<GalleryImage[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const galleryImages = [
-    { id: 1, category: 'Intérieur', title: 'Notre Salon', description: 'Vue intérieure du salon' },
-    { id: 2, category: 'Coupe', title: 'Coupe Moderne', description: 'Style fade moderne' },
-    { id: 3, category: 'Barbe', title: 'Soin Barbe', description: 'Taillage et modelage' },
-    { id: 4, category: 'Outils', title: 'Outils Pro', description: 'Équipements professionnels' },
-    { id: 5, category: 'Coupe', title: 'Coupe Classique', description: 'Style classique élégant' },
-    { id: 6, category: 'Barbe', title: 'Rasage', description: 'Rasage traditionnel' },
-    { id: 7, category: 'Intérieur', title: 'Espace Détente', description: 'Zone d\'attente confortable' },
-    { id: 8, category: 'Coupe', title: 'Design Précis', description: 'Design créatif' },
-    { id: 9, category: 'Barbe', title: 'Barbe Soignée', description: 'Finition parfaite' },
-    { id: 10, category: 'Intérieur', title: 'Poste de Travail', description: 'Espace de travail moderne' },
-    { id: 11, category: 'Coupe', title: 'Style Tendance', description: 'Dernières tendances' },
-    { id: 12, category: 'Barbe', title: 'Soin Complet', description: 'Traitement complet' },
-  ];
+  useEffect(() => {
+    async function fetchGallery() {
+      try {
+        const response = await fetch('/api/public/data');
+        if (!response.ok) throw new Error('Failed to fetch gallery');
+        const data = await response.json();
+        setImages(data.gallery || []);
+      } catch (err) {
+        console.error('Error fetching gallery:', err);
+        setError('Unable to load gallery images. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchGallery();
+  }, []);
 
   const categories = ['Tout', 'Intérieur', 'Coupe', 'Barbe'];
   const [selectedCategory, setSelectedCategory] = useState('Tout');
 
   const filteredImages = selectedCategory === 'Tout' 
-    ? galleryImages 
-    : galleryImages.filter(img => img.category === selectedCategory);
+    ? images 
+    : images.filter(img => {
+        const caption = language === 'ar' ? img.caption_ar : img.caption_fr;
+        return caption?.toLowerCase().includes(selectedCategory.toLowerCase());
+      });
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-barbershop-charcoal">
+        <Loader2 className="h-8 w-8 animate-spin text-barbershop-gold" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-barbershop-charcoal">
+        <p className="text-barbershop-gray">{error}</p>
+      </div>
+    );
+  }
+
+  if (images.length === 0) {
+    return (
+      <div className="flex flex-col">
+        {/* Hero Section */}
+        <section className="relative py-24 bg-barbershop-black overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-barbershop-black via-barbershop-charcoal to-barbershop-black opacity-90" />
+          <div className="relative container mx-auto px-4 text-center z-10">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-barbershop-cream mb-6 tracking-tight">
+              Notre Galerie
+            </h1>
+            <p className="text-xl md:text-2xl text-barbershop-gray mb-8 max-w-3xl mx-auto leading-relaxed">
+              Découvrez notre salon et nos réalisations
+            </p>
+          </div>
+        </section>
+
+        <section className="py-24 bg-barbershop-charcoal">
+          <div className="container mx-auto px-4 text-center">
+            <p className="text-barbershop-gray text-lg">Gallery images coming soon.</p>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col">
@@ -96,20 +155,31 @@ export default function GalleryPage() {
               >
                 <Card className="bg-barbershop-black border-barbershop-gold/20 overflow-hidden h-full">
                   <div className="aspect-square bg-gradient-to-br from-barbershop-charcoal to-barbershop-black relative">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center">
-                        <div className="w-20 h-20 bg-barbershop-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                          <ZoomIn className="h-10 w-10 text-barbershop-gold" />
+                    {image.url ? (
+                      <img 
+                        src={image.url} 
+                        alt={language === 'ar' ? image.caption_ar || '' : image.caption_fr || ''}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-center">
+                          <div className="w-20 h-20 bg-barbershop-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <ZoomIn className="h-10 w-10 text-barbershop-gold" />
+                          </div>
+                          <p className="text-barbershop-gold text-sm font-medium">
+                            {language === 'ar' ? image.caption_ar || '' : image.caption_fr || ''}
+                          </p>
                         </div>
-                        <p className="text-barbershop-gold text-sm font-medium">{image.category}</p>
                       </div>
-                    </div>
+                    )}
                     
                     {/* Overlay on hover */}
                     <div className="absolute inset-0 bg-barbershop-gold/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <div className="text-center p-4">
-                        <h3 className="text-barbershop-cream font-bold text-lg mb-2">{image.title}</h3>
-                        <p className="text-barbershop-black text-sm">{image.description}</p>
+                        <h3 className="text-barbershop-cream font-bold text-lg mb-2">
+                          {language === 'ar' ? image.caption_ar : image.caption_fr}
+                        </h3>
                       </div>
                     </div>
                   </div>
@@ -148,14 +218,8 @@ export default function GalleryPage() {
                   <ZoomIn className="h-16 w-16 text-barbershop-gold" />
                 </div>
                 <h3 className="text-barbershop-cream font-bold text-2xl mb-2">
-                  {galleryImages.find(img => img.id === selectedImage)?.title}
+                  {language === 'ar' ? images.find(img => img.id === selectedImage)?.caption_ar : images.find(img => img.id === selectedImage)?.caption_fr}
                 </h3>
-                <p className="text-barbershop-gold mb-4">
-                  {galleryImages.find(img => img.id === selectedImage)?.category}
-                </p>
-                <p className="text-barbershop-gray">
-                  {galleryImages.find(img => img.id === selectedImage)?.description}
-                </p>
               </div>
             </div>
           </motion.div>
